@@ -1,0 +1,21 @@
+# AI Coding Guidelines for MemoryHelper
+
+## Tech Stack
+- **Python**: 3.11+
+- **Telegram Bot**: `python-telegram-bot` (v20+)
+- **Database**: SQLite with `aiosqlite`
+- **Scheduler**: `APScheduler` (AsyncIOScheduler)
+
+## Code Style & Rules
+1. **Async First**: Always use `async`/`await` for any I/O operations (database, Telegram API, sleeping). Never use blocking synchronous code in the main execution path.
+2. **Type Hinting**: Use strict type hints for all function signatures and complex variables.
+3. **Modularity**: Maintain a clean separation of concerns.
+   - `src/db.py`: All SQLite interaction and schema setup.
+   - `src/sm2.py`: Pure logic for the SM-2 algorithm. No external dependencies.
+   - `src/bot.py` or `src/handlers.py`: Telegram message handling.
+   - `src/scheduler.py`: Background job setup.
+   - `src/main.py`: Entry point orchestrating all components.
+4. **Security**: Read `ALLOWED_USER_ID` from the environment. Instantly and silently drop any incoming message from a different user ID.
+5. **No Hallucinations**: Do not add unnecessary libraries unless specified in `requirements.txt` or explicitly approved by the user.
+6. **Error Handling**: Anticipate network errors or stale Telegram `file_id`s. Add `try/except` blocks around external API calls.
+7. **Environment Variables**: Always use `os.environ` or `python-dotenv` for configuration. Do not hardcode paths or tokens.
